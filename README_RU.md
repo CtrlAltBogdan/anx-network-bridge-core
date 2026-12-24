@@ -9,7 +9,9 @@ HTTP-клиент, очередь на время недоступности API
 
 - [anx-network-bridge-velocity](https://github.com/CtrlAltBogdan/anx-network-bridge-velocity)
 - [anx-network-bridge-bungee](https://github.com/CtrlAltBogdan/anx-network-bridge-bungee) (BungeeCord и Waterfall)
-- [anx-network-bridge-paper](https://github.com/CtrlAltBogdan/anx-network-bridge-paper)
+- [anx-network-bridge-paper](https://github.com/CtrlAltBogdan/anx-network-bridge-paper) (Paper и Folia)
+- [anx-network-bridge-fabric](https://github.com/CtrlAltBogdan/anx-network-bridge-fabric)
+- [anx-network-bridge-neoforge](https://github.com/CtrlAltBogdan/anx-network-bridge-neoforge)
 
 ## Как плагины используют ядро
 
@@ -33,8 +35,9 @@ HTTP-клиент, очередь на время недоступности API
 ./gradlew clean build
 ```
 
-Нужна Java 21; Wrapper закрепляет Gradle 9.9.2 и проверяет его SHA-256. Сборка идёт с `-Xlint:all -Werror` и запускает
-самотест, включая полный прогон агента против локальной замены API.
+Нужна Java 21; Wrapper закрепляет Gradle 9.9.4 и проверяет его SHA-256. Сборка идёт с `-Xlint:all -Werror` и запускает
+самопроверку: агент полностью проходит подключение, отправку данных, сбои связи, отзыв ключа и подтверждение владения на локальной
+замене API.
 
 ## Лицензия
 

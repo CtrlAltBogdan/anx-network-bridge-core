@@ -9,7 +9,9 @@ This repository does not produce a plugin. The plugins are:
 
 - [anx-network-bridge-velocity](https://github.com/CtrlAltBogdan/anx-network-bridge-velocity)
 - [anx-network-bridge-bungee](https://github.com/CtrlAltBogdan/anx-network-bridge-bungee) (BungeeCord and Waterfall)
-- [anx-network-bridge-paper](https://github.com/CtrlAltBogdan/anx-network-bridge-paper)
+- [anx-network-bridge-paper](https://github.com/CtrlAltBogdan/anx-network-bridge-paper) (Paper and Folia)
+- [anx-network-bridge-fabric](https://github.com/CtrlAltBogdan/anx-network-bridge-fabric)
+- [anx-network-bridge-neoforge](https://github.com/CtrlAltBogdan/anx-network-bridge-neoforge)
 
 ## How the plugins use it
 
@@ -27,7 +29,7 @@ lock, and CI checks the lock against this repository. A plugin picks up a new co
 | `Config` | `config.yml` reader for the YAML subset the plugins use |
 | `Json` | Minimal JSON writer and parser |
 | `Bedrock` | Floodgate lookup through reflection |
-| `Commands` | `anx status` and `anx pair <code>` |
+| `Commands` | `anx status`, `anx pair <code>` and `anx reload` |
 | `Platform` | Interface implemented by each platform adapter |
 
 The API it talks to is documented at https://api.anx.run/docs (tag "Agents").
@@ -47,9 +49,10 @@ bug report. The core uses the Java standard library rather than bundling an HTTP
 ./gradlew clean build
 ```
 
-Java 21; the wrapper pins Gradle 9.9.2 and checks its SHA-256. `build` compiles with `-Xlint:all -Werror` and runs the
-self-test: JSON, configuration, telemetry body without player ids, queue limits, and a full agent run against a local API
-stand-in (pairing, telemetry, proof codes, a reward with a lost acknowledgement, an outage with ordered resend, a revoked key).
+Java 21; the wrapper pins Gradle 9.9.4 and checks its SHA-256. `build` compiles with `-Xlint:all -Werror` and runs the
+self-test: JSON, configuration, telemetry body without player ids, queue limits, and full agent runs against a local API stand-in
+(pairing, telemetry, proof codes, a reward with a lost acknowledgement, an outage with ordered resend, a firewall page, a rate
+limit, a revoked key, pairing again, a key that only confirms ownership, reloading the settings).
 
 ## Releases
 

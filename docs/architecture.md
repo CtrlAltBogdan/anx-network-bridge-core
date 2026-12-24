@@ -3,7 +3,7 @@
 ```
 anx-network-bridge-core (own repository, tagged)      a platform repository
   run.anx.bridge.Agent       ─ vendored at a tag ─▶   core/   (checked against core.lock)
-  Config, Json, Telemetry,                             src/    VelocityBridge (the Velocity adapter)
+  Config, Json, Telemetry,                             src/    the adapter, for example VelocityBridge
   Bedrock, Commands, Platform
 ```
 
