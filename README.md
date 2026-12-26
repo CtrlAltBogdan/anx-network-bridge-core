@@ -47,6 +47,17 @@ the voted player's nickname so it can execute the commands configured by the ser
 Pairing credentials stay on the Minecraft host in `identity.key`; do not add that file to a repository or attach it to a
 bug report. The core uses the Java standard library rather than bundling an HTTP or JSON framework into each plugin.
 
+## Language of the messages
+
+The plugin writes to the console and answers players in Russian or in English. The owner chooses: `anx.language: ru` or `anx.language: en` in
+`config.yml`, then `anx reload`. Without that line it is Russian.
+
+Every setting in `config.yml` is described in both languages. An existing file is never changed, so after an update the complete sample with
+its descriptions lies next to it: `config.example.yml`.
+
+A console that cannot show Cyrillic letters gets English, players are still answered in the chosen language. To see Russian in the console,
+start Java with `-Dstdout.encoding=UTF-8` or set `LANG=C.UTF-8`.
+
 ## Build and test
 
 ```sh

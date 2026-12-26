@@ -2,6 +2,29 @@
 
 The core follows [Semantic Versioning](https://semver.org). Tags `vX.Y.Z` are never moved.
 
+## [1.3.0-rc.1] - 2026-12-26
+
+Replace the jar and restart: `config.yml` stays as it is and there is no need to pair again.
+
+### Added
+- Russian and English. `anx.language` in `config.yml` chooses the language of the console and of the answers to players: `ru` or `en`. A file
+  without that line gets Russian; for English add `language: en` below `anx:` and run `anx reload`.
+- Every setting in `config.yml` is described in both languages. An existing file is not changed: the complete sample is written next to it as
+  `config.example.yml`.
+- A console that cannot show Cyrillic letters gets English instead of question marks.
+
+### Changed
+- `/anxlink` tells the player why statistics cannot be joined: the server is not paired, its key was revoked, or players are off on anx.run. It
+  asks anx.run for the current settings first, so a switch the owner has just turned on works at once. A code that was not used stays valid.
+- A key revoked on anx.run is noticed at the first `/anxlink`, not only with the next measurement.
+- A skin that is set or changed after joining, for example by SkinsRestorer, is reported within 15 seconds instead of five minutes. Skins are
+  taken from the profile on this server, never looked up by a name or a licence.
+
+### For adapters
+- `Commands.run` takes one more argument: whether the answer goes to the console. `Commands.playersOnly` and `Commands.notYet` give the texts
+  adapters used to have. `Skins` keeps decoded textures and notices a changed one.
+- Messages are `Say` objects with both languages; `Agent.russian(console)` tells which one to show.
+
 ## [1.2.0] - 2026-12-26
 
 Made for anx.run 4.0.0. Replace the jar and restart: `config.yml` stays as it is and there is no need to pair again.
