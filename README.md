@@ -26,10 +26,13 @@ lock, and CI checks the lock against this repository. A plugin picks up a new co
 |---|---|
 | `Agent` | Scheduling, HTTP, queue, back-off, pairing, rewards, status |
 | `Telemetry` | Builds the telemetry body from platform counts (aggregates only) |
+| `Identity` | The Ed25519 key of this installation and signatures |
+| `Players` | Joins, leaves and moves as numbered events, only when the owner has switched them on |
+| `Performance`, `Ticks` | One point a minute about ticks, memory and processor, the list of extensions |
 | `Config` | `config.yml` reader for the YAML subset the plugins use |
 | `Json` | Minimal JSON writer and parser |
 | `Bedrock` | Floodgate lookup through reflection |
-| `Commands` | `anx status`, `anx pair <code>` and `anx reload` |
+| `Commands` | `anx status`, `pair`, `reload`, `update`, `rotate` and `/anxlink` |
 | `Platform` | Interface implemented by each platform adapter |
 
 The API it talks to is documented at https://api.anx.run/docs (tag "Agents").
@@ -37,10 +40,11 @@ The API it talks to is documented at https://api.anx.run/docs (tag "Agents").
 ## Data handling
 
 Telemetry contains aggregate player counts, mode availability and permitted backend server names. Player names,
-UUIDs, IP addresses and chat are not included in telemetry. Vote rewards use a separate API flow: the plugin receives
+UUIDs, IP addresses and chat are not included in it. ANX Players sends names, ids and skins by an address of its own, and only after the
+owner has switched it on in `config.yml` and on anx.run. ANX Performance sends technical figures; `performance.enabled: false` stops it. Vote rewards use a separate API flow: the plugin receives
 the voted player's nickname so it can execute the commands configured by the server owner.
 
-Pairing credentials stay on the Minecraft host in `agent.key`; do not add that file to a repository or attach it to a
+Pairing credentials stay on the Minecraft host in `identity.key`; do not add that file to a repository or attach it to a
 bug report. The core uses the Java standard library rather than bundling an HTTP or JSON framework into each plugin.
 
 ## Build and test
